@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Propuesta Sistema Integral — Waves Gym</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:    #1A6BFF;
+    --blue-lt: #4D8FFF;
+    --dark:    #0A0A0A;
+    --text:    #1a1a1a;
+    --muted:   #555;
+    --border:  #e0e0e0;
+    --green:   #22C55E;
+    --red:     #EF4444;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: #fff;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  @media print {
+    .no-print { display: none !important; }
+    body { font-size: 11px; }
+    .page-break { page-break-before: always; }
+    section { page-break-inside: avoid; }
+  }
+
+  .page { max-width: 800px; margin: 0 auto; padding: 2rem; }
+
+  /* ── Cover ── */
+  .cover {
+    background: var(--dark);
+    color: #fff;
+    padding: 3.5rem 3rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(26,107,255,0.2), transparent 65%);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -40px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(77,143,255,0.1), transparent 65%);
+  }
+  .cover-label {
+    display: inline-block;
+    background: rgba(26,107,255,0.2);
+    border: 1px solid rgba(26,107,255,0.4);
+    color: #4D8FFF;
+    border-radius: 100px;
+    padding: 0.3rem 1rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    position: relative;
+  }
+  .cover h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+  .cover h1 span { color: #4D8FFF; }
+  .cover-sub {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.95rem;
+    max-width: 540px;
+    margin-bottom: 2rem;
+    position: relative;
+    line-height: 1.7;
+  }
+  .cover-highlight {
+    background: rgba(26,107,255,0.15);
+    border: 1px solid rgba(26,107,255,0.35);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .cover-highlight-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #4D8FFF;
+    line-height: 1;
+  }
+  .cover-highlight-text { font-size: 0.82rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+  .cover-highlight-text strong { color: #fff; display: block; }
+  .cover-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    position: relative;
+  }
+  .cover-meta-item { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+  .cover-meta-item strong { color: #fff; display: block; font-size: 0.85rem; margin-bottom: 0.1rem; }
+
+  /* ── Sections ── */
+  section { margin-bottom: 2.25rem; }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: #f8f9fa;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .card-blue  { background: #EFF6FF; border-color: #BFDBFE; }
+  .card-green { background: #F0FDF4; border-color: #BBF7D0; }
+  .card-dark  { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
+
+  /* ── Pricing ── */
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+  .pricing-card {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    text-align: center;
+    position: relative;
+  }
+  .pricing-card.featured {
+    border-color: var(--blue);
+    background: #EFF6FF;
+  }
+  .pricing-badge {
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--blue);
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .pricing-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+  .pricing-amount {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .pricing-period { font-size: 0.75rem; color: var(--muted); display: block; margin-bottom: 0.75rem; }
+  .pricing-features { list-style: none; text-align: left; font-size: 0.72rem; color: var(--muted); }
+  .pricing-features li { padding: 0.2rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+  .pricing-features li:last-child { border-bottom: none; }
+  .pricing-features li::before { content: '✓ '; color: var(--green); font-weight: 700; }
+
+  /* ── Setup fee box ── */
+  .setup-box {
+    background: linear-gradient(135deg, #0A0A0A, #1a1a2e);
+    color: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .setup-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #4D8FFF;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .setup-label { font-size: 0.8rem; color: rgba(255,255,255,0.45); }
+  .setup-includes { list-style: none; }
+  .setup-includes li {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.7);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .setup-includes li:last-child { border-bottom: none; }
+  .setup-includes li::before { content: '→'; color: #4D8FFF; font-weight: 700; flex-shrink: 0; }
+
+  /* ── Value comparison ── */
+  .vs-box {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  .vs-side {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+  .vs-side.them { border-color: #FECACA; background: #FEF2F2; }
+  .vs-side.us   { border-color: #BFDBFE; background: #EFF6FF; }
+  .vs-label { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .vs-label.them { color: #DC2626; }
+  .vs-label.us   { color: var(--blue); }
+  .vs-price { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 900; line-height: 1; margin-bottom: 0.5rem; }
+  .vs-price.them { color: #DC2626; }
+  .vs-price.us   { color: var(--blue); }
+  .vs-items { font-size: 0.72rem; color: var(--muted); line-height: 1.8; }
+  .vs-items .yes { color: #16A34A; font-weight: 600; }
+  .vs-items .no  { color: #DC2626; }
+  .vs-divider { text-align: center; }
+  .vs-divider-vs {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--muted);
+  }
+
+  /* ── Module grid ── */
+  .module-card {
+    background: #f8f9fa;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+  }
+  .module-icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
+  .module-title { font-weight: 700; font-size: 0.82rem; margin-bottom: 0.3rem; color: var(--dark); }
+  .module-items { font-size: 0.7rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── AI highlight ── */
+  .ai-box {
+    background: linear-gradient(135deg, #0A0A0A, #0d1b3e);
+    border: 1px solid rgba(26,107,255,0.3);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    color: #fff;
+  }
+  .ai-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+    color: #4D8FFF;
+  }
+  .ai-sub { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-bottom: 1.25rem; }
+  .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ai-item {
+    background: rgba(26,107,255,0.08);
+    border: 1px solid rgba(26,107,255,0.2);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+  }
+  .ai-item-icon { font-size: 1.1rem; margin-bottom: 0.3rem; }
+  .ai-item-title { font-size: 0.78rem; font-weight: 700; color: #fff; margin-bottom: 0.2rem; }
+  .ai-item-desc  { font-size: 0.68rem; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+  /* ── ROI table ── */
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th {
+    background: var(--dark); color: #fff;
+    padding: 0.6rem 1rem;
+    text-align: left; font-weight: 600;
+    font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  th:first-child { border-radius: 8px 0 0 0; }
+  th:last-child  { border-radius: 0 8px 0 0; }
+  td { padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+  .highlight-row td { background: #EFF6FF !important; font-weight: 700; }
+
+  /* ── Timeline ── */
+  .timeline { list-style: none; position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 0.45rem; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue), #e0e0e0);
+  }
+  .timeline li { position: relative; margin-bottom: 1.25rem; padding-left: 0.5rem; }
+  .timeline li::before {
+    content: ''; position: absolute;
+    left: -1.65rem; top: 0.35rem;
+    width: 10px; height: 10px;
+    background: var(--blue); border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+  .timeline-week { font-size: 0.68rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.15rem; }
+  .timeline-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.2rem; }
+  .timeline-desc  { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── QR flow ── */
+  .qr-flow { display: flex; align-items: center; justify-content: center; gap: 0; margin: 1rem 0; flex-wrap: wrap; }
+  .qr-step {
+    text-align: center; padding: 0.75rem 0.6rem;
+    background: #f8f9fa; border: 1px solid var(--border);
+    border-radius: 10px; min-width: 90px; flex: 1;
+  }
+  .qr-step-icon  { font-size: 1.3rem; margin-bottom: 0.25rem; }
+  .qr-step-label { font-size: 0.65rem; font-weight: 600; color: var(--dark); }
+  .qr-step-sub   { font-size: 0.58rem; color: var(--muted); margin-top: 0.1rem; }
+  .qr-arrow { font-size: 0.9rem; color: var(--blue); padding: 0 0.2rem; font-weight: 700; }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 3rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.72rem; color: var(--muted);
+  }
+
+  /* ── Print btn ── */
+  .print-btn {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--blue); color: #fff;
+    border: none; border-radius: 12px;
+    padding: 0.85rem 1.5rem;
+    font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; box-shadow: 0 8px 24px rgba(26,107,255,0.35);
+  }
+  .print-btn:hover { opacity: 0.88; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- PORTADA -->
+  <div class="cover">
+    <div class="cover-label">Propuesta comercial · Confidencial</div>
+    <h1>Por lo mismo que<br />pagas ahora,<br /><span>te damos todo.</span></h1>
+    <p class="cover-sub">
+      Waves Gym paga hoy 200€/mes a VirtuaGym para usar únicamente el acceso QR. Por exactamente lo mismo, os entregamos la plataforma completa: web, reservas, acceso QR, zona de miembros, panel de entrenadores y automatización con inteligencia artificial.
+    </p>
+
+    <div class="cover-highlight">
+      <div>
+        <div class="cover-highlight-price">200€/mes</div>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.4);margin-top:0.1rem">mismo precio mensual</div>
+      </div>
+      <div style="font-size:1.5rem;color:rgba(255,255,255,0.2)">→</div>
+      <div class="cover-highlight-text">
+        <strong>Todo incluido, sin sorpresas</strong>
+        Web · QR de acceso · App miembros · Admin · IA
+      </div>
+    </div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item"><strong>Para</strong>Waves Gym · Agüimes, Gran Canaria</div>
+      <div class="cover-meta-item"><strong>Cuota mensual</strong>200 € / mes (todo incluido)</div>
+      <div class="cover-meta-item"><strong>Pago inicial</strong>490 € (precio cliente fundador)</div>
+      <div class="cover-meta-item"><strong>Plazo</strong>5 semanas hasta cancelar VirtuaGym</div>
+    </div>
+  </div>
+
+  <!-- 1. VIRTUAGYM VS NOSOTROS -->
+  <section>
+    <h2 class="section-title">⚖️ Lo que tenéis ahora vs lo que tendréis</h2>
+    <div class="vs-box">
+      <div class="vs-side them">
+        <div class="vs-label them">VirtuaGym — Situación actual</div>
+        <div class="vs-price them">200€<span style="font-size:0.9rem;font-weight:400;color:#888">/mes</span></div>
+        <div class="vs-items">
+          <div class="no">✗ Solo usan el acceso QR</div>
+          <div class="no">✗ Datos en servidores de terceros</div>
+          <div class="no">✗ Sin web ni marketing integrado</div>
+          <div class="no">✗ Sin panel de entrenador propio</div>
+          <div class="no">✗ Sin IA ni automatización</div>
+          <div class="no">✗ Si suben precio, sin alternativa</div>
+        </div>
+      </div>
+      <div class="vs-divider">
+        <div class="vs-divider-vs">VS</div>
+      </div>
+      <div class="vs-side us">
+        <div class="vs-label us">Plataforma propia — Lo que tendréis</div>
+        <div class="vs-price us">200€<span style="font-size:0.9rem;font-weight:400;color:#888">/mes</span></div>
+        <div class="vs-items">
+          <div class="yes">✓ Acceso QR dinámico al gimnasio</div>
+          <div class="yes">✓ Datos 100% vuestros</div>
+          <div class="yes">✓ Web + landing publicitaria</div>
+          <div class="yes">✓ Panel entrenador completo</div>
+          <div class="yes">✓ IA: planes, bot WhatsApp, alertas</div>
+          <div class="yes">✓ Plataforma propia — sin dependencias</div>
+        </div>
+      </div>
+    </div>
+    <div class="card card-blue" style="text-align:center;padding:1rem">
+      <strong style="font-size:0.88rem">Mismo precio. 10 veces más.</strong>
+      <span style="font-size:0.78rem;color:var(--muted);margin-left:0.5rem">— Y con todo en propiedad, sin alquilar software de por vida.</span>
+    </div>
+  </section>
+
+  <!-- 2. MÓDULOS -->
+  <section>
+    <h2 class="section-title">🧩 Qué incluye la plataforma</h2>
+    <div class="grid-3">
+      <div class="module-card">
+        <div class="module-icon">🌐</div>
+        <div class="module-title">Web + Reservas</div>
+        <div class="module-items">Landing publicitaria<br/>Página de reserva de clase<br/>Horarios en tiempo real<br/>Formulario de contacto</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">🔐</div>
+        <div class="module-title">Acceso QR</div>
+        <div class="module-items">QR dinámico por miembro<br/>Cambia cada 30 segundos<br/>Log automático de entradas<br/>Compatible con torniquetes</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">👤</div>
+        <div class="module-title">Zona de Miembros</div>
+        <div class="module-items">App instalable en el móvil<br/>Mis reservas y asistencia<br/>Mi planificación de entrenamiento<br/>Registro de progresión de cargas</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">🏋️</div>
+        <div class="module-title">Panel Entrenador</div>
+        <div class="module-items">Gestión de alumnos<br/>Control de asistencia<br/>Asignación de planificaciones<br/>Métricas del gimnasio</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">💳</div>
+        <div class="module-title">Gestión de Pagos</div>
+        <div class="module-items">Cobro online de cuotas<br/>Gestión de membresías<br/>Altas y bajas automáticas<br/>Solo se paga por transacción</div>
+      </div>
+      <div class="module-card" style="background:#EFF6FF;border-color:#BFDBFE">
+        <div class="module-icon">🤖</div>
+        <div class="module-title" style="color:var(--blue)">IA Integrada</div>
+        <div class="module-items">Planes automáticos por objetivo<br/>Bot WhatsApp de reservas<br/>Alertas de retención<br/>Análisis de progresión</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. IA EN DETALLE -->
+  <section>
+    <h2 class="section-title">🤖 Inteligencia Artificial — el diferencial</h2>
+    <div class="ai-box">
+      <div class="ai-title">Lo que no tiene ningún competidor</div>
+      <div class="ai-sub">VirtuaGym, Mindbody, Glofox — ninguno tiene IA real integrada. Nosotros sí.</div>
+      <div class="ai-grid">
+        <div class="ai-item">
+          <div class="ai-item-icon">📋</div>
+          <div class="ai-item-title">Planes personalizados automáticos</div>
+          <div class="ai-item-desc">El miembro responde 5 preguntas al registrarse y recibe su plan de hipertrofia, powerlifting o HIIT generado al momento. Sin tiempo del entrenador.</div>
+        </div>
+        <div class="ai-item">
+          <div class="ai-item-icon">💬</div>
+          <div class="ai-item-title">Bot WhatsApp de reservas</div>
+          <div class="ai-item-desc">Responde dudas de horarios, confirma reservas y manda recordatorios automáticos el día antes de cada clase. 24/7 sin intervención humana.</div>
+        </div>
+        <div class="ai-item">
+          <div class="ai-item-icon">🔔</div>
+          <div class="ai-item-title">Alertas de retención</div>
+          <div class="ai-item-desc">Detecta alumnos que llevan 2+ semanas sin entrar y avisa automáticamente al entrenador para que les contacte antes de que causen baja.</div>
+        </div>
+        <div class="ai-item">
+          <div class="ai-item-icon">📈</div>
+          <div class="ai-item-title">Análisis de progresión</div>
+          <div class="ai-item-desc">Revisa el historial de cargas del miembro y sugiere cuándo subir peso en cada ejercicio. El entrenador lo aprueba con un clic.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALTO DE PÁGINA -->
+  <div class="page-break"></div>
+
+  <!-- 4. PRECIOS -->
+  <section>
+    <h2 class="section-title">💶 Estructura de precios</h2>
+
+    <!-- Pago inicial -->
+    <div style="margin-bottom:1.25rem">
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem">
+        <strong style="color:var(--dark)">Pago inicial único</strong> — cubre el desarrollo, configuración, migración de datos desde VirtuaGym e instalación del sistema QR en el gimnasio. Se paga una sola vez.
+      </p>
+      <div class="setup-box">
+        <div>
+          <div class="setup-price">490€</div>
+          <div class="setup-label">precio cliente fundador · pago único</div>
+          <div style="margin-top:0.75rem;font-size:0.72rem;color:rgba(255,255,255,0.35)">
+            Precio especial por ser el primer gimnasio en adoptar la plataforma.
+          </div>
+        </div>
+        <ul class="setup-includes">
+          <li>Desarrollo completo de la plataforma</li>
+          <li>Configuración personalizada para Waves Gym</li>
+          <li>Migración de datos desde VirtuaGym</li>
+          <li>Instalación y prueba del sistema QR</li>
+          <li>Formación al equipo (2h incluidas)</li>
+          <li>30 días de soporte prioritario post-lanzamiento</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Planes mensuales -->
+    <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem">
+      <strong style="color:var(--dark)">Cuota mensual</strong> — incluye hosting, mantenimiento, actualizaciones y soporte continuo. Sin permanencia mínima.
+    </p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-amount">89€</div>
+        <div class="pricing-period">/mes</div>
+        <ul class="pricing-features">
+          <li>Web + landing publicitaria</li>
+          <li>Sistema QR de acceso</li>
+          <li>Zona de miembros</li>
+          <li>Hosting + backups diarios</li>
+          <li>Soporte técnico</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Pro</div>
+        <div class="pricing-amount">139€</div>
+        <div class="pricing-period">/mes</div>
+        <ul class="pricing-features">
+          <li>Todo lo del Starter</li>
+          <li>Panel del entrenador completo</li>
+          <li>Gestión de pagos online</li>
+          <li>Analytics y métricas</li>
+          <li>App instalable (PWA)</li>
+        </ul>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">⭐ Recomendado para Waves Gym</div>
+        <div class="pricing-name">IA Completo</div>
+        <div class="pricing-amount">199€</div>
+        <div class="pricing-period">/mes</div>
+        <ul class="pricing-features">
+          <li>Todo lo del Pro</li>
+          <li>Planes automáticos con IA</li>
+          <li>Bot WhatsApp de reservas</li>
+          <li>Alertas de retención</li>
+          <li>Análisis de progresión</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ROI table -->
+    <table style="margin-top:0.5rem">
+      <thead>
+        <tr>
+          <th>Concepto</th>
+          <th>VirtuaGym actual</th>
+          <th>Plan IA Completo</th>
+          <th>Diferencia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cuota mensual</td>
+          <td>200€/mes</td>
+          <td>199€/mes</td>
+          <td><strong>−1€/mes</strong></td>
+        </tr>
+        <tr>
+          <td>Pago inicial</td>
+          <td>0€</td>
+          <td>490€ (único · precio fundador)</td>
+          <td>Inversión puntual</td>
+        </tr>
+        <tr>
+          <td>Funcionalidades reales</td>
+          <td>Solo QR</td>
+          <td>Plataforma completa + IA</td>
+          <td><strong style="color:#16A34A">10× más valor</strong></td>
+        </tr>
+        <tr>
+          <td>Datos en propiedad</td>
+          <td>No</td>
+          <td>Sí, 100%</td>
+          <td><strong style="color:#16A34A">✓</strong></td>
+        </tr>
+        <tr class="highlight-row">
+          <td>Coste total año 1</td>
+          <td>2.400€</td>
+          <td>2.878€ (incluye setup)</td>
+          <td>478€ de inversión extra</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>Coste total año 2+</td>
+          <td>2.400€/año</td>
+          <td>2.388€/año</td>
+          <td><strong style="color:#16A34A">12€ más barato</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.72rem;color:var(--muted);margin-top:0.5rem">
+      * A partir del año 2, la plataforma propia es más barata que VirtuaGym — y sigue creciendo en funciones sin subir de precio.
+    </p>
+  </section>
+
+  <!-- 5. SISTEMA QR -->
+  <section>
+    <h2 class="section-title">🔐 Cómo funciona el acceso QR</h2>
+    <p style="color:var(--muted);margin-bottom:1rem;font-size:0.8rem">
+      QR dinámico que cambia cada 30 segundos — no se puede copiar, compartir ni reutilizar. El servidor valida la membresía en tiempo real antes de abrir el torniquete.
+    </p>
+    <div class="qr-flow">
+      <div class="qr-step">
+        <div class="qr-step-icon">📱</div>
+        <div class="qr-step-label">Miembro abre la app</div>
+        <div class="qr-step-sub">Web o PWA en el móvil</div>
+      </div>
+      <div class="qr-arrow">→</div>
+      <div class="qr-step">
+        <div class="qr-step-icon">🔑</div>
+        <div class="qr-step-label">QR dinámico</div>
+        <div class="qr-step-sub">Renueva cada 30 seg</div>
+      </div>
+      <div class="qr-arrow">→</div>
+      <div class="qr-step">
+        <div class="qr-step-icon">📷</div>
+        <div class="qr-step-label">Lector entrada</div>
+        <div class="qr-step-sub">Tablet o lector físico</div>
+      </div>
+      <div class="qr-arrow">→</div>
+      <div class="qr-step">
+        <div class="qr-step-icon">☁️</div>
+        <div class="qr-step-label">Servidor valida</div>
+        <div class="qr-step-sub">Membresía activa</div>
+      </div>
+      <div class="qr-arrow">→</div>
+      <div class="qr-step" style="background:#F0FDF4;border-color:#BBF7D0">
+        <div class="qr-step-icon">🚪</div>
+        <div class="qr-step-label">Torniquete abre</div>
+        <div class="qr-step-sub" style="color:#16A34A;font-weight:600">Acceso concedido</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. HOJA DE RUTA -->
+  <section>
+    <h2 class="section-title">🗓️ De hoy a cancelar VirtuaGym — 5 semanas</h2>
+    <ul class="timeline">
+      <li>
+        <div class="timeline-week">Semana 1 · Inmediato</div>
+        <div class="timeline-title">Lanzamiento de la web</div>
+        <div class="timeline-desc">La landing y página de reservas ya están construidas. Se publican en el dominio de Waves Gym en cuanto se confirma el acuerdo.</div>
+      </li>
+      <li>
+        <div class="timeline-week">Semana 2</div>
+        <div class="timeline-title">Login + zona de miembros + migración de datos</div>
+        <div class="timeline-desc">Registro e inicio de sesión. Importación de los alumnos actuales desde VirtuaGym para que nadie tenga que crearse cuenta de cero.</div>
+      </li>
+      <li>
+        <div class="timeline-week">Semana 3</div>
+        <div class="timeline-title">Panel del entrenador + gestión de pagos</div>
+        <div class="timeline-desc">Control de asistencia, planificaciones por alumno, cobro automático de cuotas mensuales.</div>
+      </li>
+      <li>
+        <div class="timeline-week">Semana 4</div>
+        <div class="timeline-title">Sistema QR de acceso</div>
+        <div class="timeline-desc">QR dinámico en el dashboard de cada miembro. Instalación del lector en la entrada. Pruebas reales de acceso.</div>
+      </li>
+      <li>
+        <div class="timeline-week">Semana 5</div>
+        <div class="timeline-title">IA activada + cancelación de VirtuaGym</div>
+        <div class="timeline-desc">Bot WhatsApp en funcionamiento, planes automáticos activados, alertas de retención configuradas. Sistema completo operativo — se cancela VirtuaGym.</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 7. PRÓXIMOS PASOS -->
+  <section>
+    <h2 class="section-title">🚀 Para arrancar esta semana</h2>
+    <div class="card card-blue">
+      <ol style="padding-left:1.25rem;font-size:0.85rem;line-height:2.2">
+        <li><strong>Confirmar el plan</strong> — Plan IA Completo a 199€/mes + setup de 490€ (precio fundador)</li>
+        <li><strong>Revisar el hardware del torniquete</strong> — marca y modelo para confirmar compatibilidad</li>
+        <li><strong>Acceso a VirtuaGym</strong> — para exportar la lista de miembros actuales</li>
+        <li><strong>La web se publica en 24h</strong> — ya está construida y lista para lanzar</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div><strong style="color:var(--dark)">WAVES GYM</strong> · Calle El Cincel 16-4, Arinaga · 35118 Agüimes, Gran Canaria</div>
+    <div>Propuesta confidencial · Mayo 2026</div>
+  </div>
+
+</div>
+
+<button class="print-btn no-print" onclick="window.print()">🖨️ Guardar como PDF</button>
+
+</body>
+</html>
